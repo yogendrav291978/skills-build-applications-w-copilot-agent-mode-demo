@@ -37,6 +37,13 @@ Record your plan here before editing code.
 - Team management approach:
 - Leaderboard approach:
 - Workout suggestions approach:
+- Presentation tier decision: Implement each route as a React component that fetches through the shared API client and renders loading, success, empty, and accessible error states.
+- Logic tier decision: Keep Express routes thin and put validation and domain behavior in TypeScript service functions under `/api`.
+- Data tier decision: Define required Mongoose fields in models and use stable upserts for demo seed records without clearing existing application data.
+- Activity tracking approach: Validate ObjectIds and referenced records in the service, calculate points from minutes, and store a creation timestamp.
+- Team management approach: Require a team name and mascot, preserve submitted members, and default an omitted members array to empty.
+- Leaderboard approach: Aggregate activity points by team and return teams sorted by descending total with 1-based ranks.
+- Workout suggestions approach: Match a user's goal or most recent activity to workouts, return a 404 for unknown users, and explain the match in the reason.
 
 ## Test plan
 
